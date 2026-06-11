@@ -68,8 +68,8 @@ async def handle_video(message: types.Message):
         
         if success:
             # Send as video note
-            with open(output_path, 'rb') as video_note:
-                await message.answer_video_note(video_note)
+            video_note = types.FSInputFile(output_path)
+            await message.answer_video_note(video_note)
         else:
             await message.answer("Виникла помилка при обробці відео.")
             
